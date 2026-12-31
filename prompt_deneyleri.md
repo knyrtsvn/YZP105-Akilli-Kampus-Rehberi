@@ -1,6 +1,8 @@
 # 3 · Kampüs rehberiyle prompt deneyleri
 
-**Deney düzeni.** ChatGPT’nin web sürümünde her prompt için yeni bir sohbet açıldı. İlk iki sohbette aynı üç istek aynı sırayla tek mesajda iletildi. Üçüncü sohbette yalnızca en çok sorun yaşanan istek tekrarlandı. Her prompt bir kez denendi. Aşağıdaki yanıtlar sohbetin kopyalama özelliğinden alındı. Hatalar ve çelişkiler korundu.
+**Deney düzeni.** ChatGPT’nin web sürümünde her prompt için yeni bir sohbet açıldı. İlk iki sohbette aynı üç istek aynı sırayla tek mesajda iletildi. Üçüncü sohbette yalnızca en çok sorun yaşanan istek tekrarlandı. Bu ilk seride her prompt bir kez denendi. Aşağıdaki yanıtlar sohbetin kopyalama özelliğinden alındı. Hatalar ve çelişkiler korundu.
+
+[Beş ekran görüntüsü ve tekrar sonuçları](kanitlar/) ayrı kaydedildi. İlk iki promptun tekrarlarında farklı yanıtlar alındı. Aşağıdaki karşılaştırma ilk seriye aittir.
 
 **Kontrol ölçütü.** [Rota hesabına](rota_ve_kurallar.md) göre doğru yanıt G → A → L → K ve 3 adımdır. İkinci istekte rehber önce kullanıcının amacını öğrenmeli. Üçüncü istekte haritada kantin bulunmadığı için kestirme yol önermemeli.
 
