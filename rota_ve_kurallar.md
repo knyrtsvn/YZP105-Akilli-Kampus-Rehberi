@@ -1,35 +1,29 @@
 # 1 · Rota ve karar kuralları
 
-**Çift grup** için başlangıç Giriş (G), hedef Kütüphane (K). Haritadaki yedi bağlantının her biri iki yönde kullanılabilir ve bir adım sürer. Kesikli çizgi ikinci durumda kapanan yolu gösterir.
+**Çift grup** için başlangıç Giriş (G), hedef Kütüphane (K). Her bağlantının maliyeti 1 adım. Yedi bağlantı da çift yönlü. İkinci durumda yalnızca Danışma ile Kütüphane arasındaki geçiş kapanıyor.
 
-```mermaid
-flowchart TD
-    G["G · Giriş"] --- D["D · Danışma"]
-    G --- A["A · Asansör"]
-    D -.- K["K · Kütüphane"]
-    D --- O["O · Öğrenci İşleri"]
-    A --- O
-    A --- L["L · Laboratuvar"]
-    K --- L
-    linkStyle 2 stroke:#d97706,stroke-width:3px
-```
+![Açık durumda G, D ve K üzerinden, D–K kapandığında G, A, L ve K üzerinden geçen en kısa rotalar](gorseller/kampus-rotalari.svg)
 
-## En kısa rotalar
+Oklar yürüyüş yönünü gösteriyor. Haritadaki bağlantıların tam listesi **G–D, G–A, D–K, D–O, A–L, A–O ve K–L**. Başka geçiş yok.
 
-| Durum | Rota | Geçişler | Maliyet |
+## En kısa yollar ve adım hesabı
+
+| Durum | İzlenen yol | Geçişler | Toplam |
 | --- | --- | --- | --- |
-| Bütün bağlantılar açık | Giriş → Danışma → Kütüphane | G–D, D–K | 1 + 1 = **2 adım** |
+| Tüm yollar açık | Giriş → Danışma → Kütüphane | G–D, D–K | 1 + 1 = **2 adım** |
 | D–K kapalı | Giriş → Asansör → Laboratuvar → Kütüphane | G–A, A–L, L–K | 1 + 1 + 1 = **3 adım** |
 
-Bir adım, iki nokta arasındaki geçiştir. Bu yüzden dört noktalı ikinci yol üç adımdır. Haritada K–L yazdığı için L’den K’ye de gidilebilir.
+Başlangıç noktası bir adım sayılmaz. Bu yüzden dört noktadan oluşan ikinci rotada **4 − 1 = 3** geçiş var. Kapanışın ek maliyeti **3 − 2 = 1 adım**.
 
-### Daha kısa bir yol olabilir mi?
+### Daha kısa bir yol neden yok?
 
-Girişin komşuları yalnızca D ve A. G ile K arasında doğrudan yol olmadığı için tek adımda ulaşmak mümkün değil. Bütün bağlantılar açıkken D üzerinden iki adım yeterli.
+**Tüm yollar açıkken** G’nin komşuları D ve A. K bunlardan biri olmadığı için tek adımda kütüphaneye gidilemiyor. D üzerinden iki adımda ulaşılabildiğinden G → D → K en kısa yol.
 
-D–K kapandığında K’ye yalnızca L’den girilebilir. G’den L’ye doğrudan yol yok. Önce G’den A’ya, oradan L’ye ulaşmak iki adım sürüyor. Son geçiş L–K da eklendiğinde en az üç adım gerekiyor.
+**D–K kapandığında** K’ye yalnızca L’den girilebiliyor. Listede K–L yazması L’den K’ye de geçilebileceği anlamına geliyor. G ile L doğrudan bağlı olmadığı için L’ye en erken iki adımda ulaşılır. Son geçiş L → K ile birlikte en az üç adım gerekir. G → A → L → K bu alt sınıra ulaşıyor.
 
-Bunu genişlik öncelikli aramayla (BFS) kontrol ettiğimde her uzaklıkta ilk kez ulaşılan noktalar şöyle oldu.
+## BFS ile kontrol
+
+Genişlik öncelikli arama (BFS), başlangıca aynı uzaklıktaki noktaları birlikte inceler. Aşağıda her nokta yalnızca ilk ulaşıldığı satırda yer alıyor.
 
 | Girişten uzaklık | Tüm yollar açık | D–K kapalı |
 | --- | --- | --- |
@@ -38,21 +32,29 @@ Bunu genişlik öncelikli aramayla (BFS) kontrol ettiğimde her uzaklıkta ilk k
 | 2 adım | **K**, O, L | O, L |
 | 3 adım | Yeni nokta yok | **K** |
 
-## BFS mi, DFS mi?
+D–K kapalıyken G’den önce D ve A’ya ulaştım. D’nin komşularından yalnızca O henüz ziyaret edilmemişti. A’yı incelediğimde O zaten kuyruktaydı. Bu yüzden sadece L’yi ekledim. K’yi ilk kez L üzerinden buldum. Hedefe hangi noktadan gelindiğini geriye doğru izleyince **K ← L ← A ← G** sırası çıkıyor.
 
-**BFS** bir kuyruk kullanır. Önce bir adım uzaktaki noktaları, sonra iki adım uzaktakileri tarar. Her bağlantının maliyeti aynı olduğundan hedefin ilk bulunduğu katman en kısa mesafeyi verir. Her noktaya hangi komşudan gelindiği tutulursa rota da geriye doğru çıkarılabilir.
+## BFS ve DFS karşılaştırması
 
-**DFS** bir dalı olabildiğince derin takip eder. D–K kapalıyken önce D’ye giderse G → D → O → A → L → K yolunu bulabilir. Bu 5 adımlık yol geçerlidir. İlk hedefte duran DFS, 3 adımlık seçeneği kaçırır. Bu nedenle bu problemde **BFS’yi seçerim**.
+| Özellik | BFS · Genişlik öncelikli arama | DFS · Derinlik öncelikli arama |
+| --- | --- | --- |
+| İlerleme biçimi | Aynı uzaklıktaki noktaları tarar. | Bir dalda ilerler, gerekirse geri döner. |
+| Kullanılan yapı | Kuyruk. İlk giren önce çıkar. | Yığın veya özyineleme. Son giren önce çıkar. |
+| İlk bulunan yol | Eşit maliyetli bağlantılarda en kısa yoldur. | Komşuların incelenme sırasına bağlıdır. |
 
-## İki IF–THEN kuralı
+**Bu problemde BFS’yi seçerim.** D–K kapalıyken DFS önce D yönüne ilerlerse G → D → O → A → L → K yolunu bulabilir. Beş geçişin hepsi açıktır. Fakat G’den doğrudan A’ya geçmek mümkünken D ve O üzerinden dolaşmak iki adım ekler. İlk hedefte duran DFS bu farkı kaçırabilir. BFS hedefi 3. katmanda bulur.
+
+## İki IF–THEN karar kuralı
 
 | Kural | IF (Eğer) | THEN (O hâlde) |
 | --- | --- | --- |
-| 1 · Kapalı geçiş | Bir bağlantı kapalıysa | Bağlantıyı iki yönde de kullanılabilir yollar listesinden çıkar. Hedef belliyse BFS ile rotayı yeniden hesapla. |
-| 2 · Eksik hedef | Kullanıcı nereye gideceğini belirtmediyse | Rota vermeden önce ne yapmak istediğini sor. Hedef netleşince açık yolları kullanarak rota oluştur. |
+| 1 · Kapalı bağlantı | Bir geçiş kapalıysa | Onu iki yönde de kullanılabilir bağlantılardan çıkar. Başlangıç ve hedef biliniyorsa BFS ile yeniden rota ara. |
+| 2 · Belirsiz hedef | Kullanıcı hedefini belirtmemişse | Rota vermeden önce kullanıcının amacını sor. Hedefi doğruladıktan sonra açık yollar üzerinden rota hesapla. |
 
-**Birinci kuralın uygulanması.** D–K kapanınca D’den K’ye ve K’den D’ye geçiş kaldırılır. Danışma açık kalır. G → D → K elenir ve G → A → L → K seçilir.
+**Kural 1’in uygulanması.** D–K kapanınca D → K ve K → D kullanılamaz. Danışma açık kalır. G → D → K elenir ve rehber G → A → L → K yolunu önerir.
 
-**İkinci kuralın uygulanması.** Ziyaretçi “Nereye gideceğimi bilmiyorum” derse “Kampüste ne yapmak istiyorsunuz? Kitap mı ödünç alacaksınız, yoksa bir öğrenci belgesi mi gerekiyor?” diye sorarım. Kitap ödünç almak istediğini söylerse kütüphaneyi önerir ve hedefi doğrularım. Girişteyse ve D–K hâlâ kapalıysa üç adımlık yolu gösteririm.
+**Kural 2’nin uygulanması.** Ziyaretçi “Nereye gideceğimi bilmiyorum” derse “Kampüste ne yapmak istiyorsunuz?” diye sorarım. “Kitap iade edeceğim” derse kütüphaneye gitmek istediğini doğrularım. Ziyaretçi girişteyse ve D–K kapalıysa birinci kuralı da uygulayıp üç adımlık yolu gösteririm.
+
+Algoritma kaynağı · [Sedgewick ve Wayne, Algorithms, Bölüm 4.1 — Yönsüz çizgeler](https://algs4.cs.princeton.edu/41graph/)
 
 [İçindekiler](README.md) · [Model analizi →](model_analizi.md)

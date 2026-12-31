@@ -1,14 +1,26 @@
-# 3 · Kampüs rehberiyle prompt deneyleri
+# 3 · Prompt deneyleri
 
-**Deney düzeni.** ChatGPT’nin web sürümünde her prompt için yeni bir sohbet açıldı. İlk iki sohbette aynı üç istek aynı sırayla tek mesajda iletildi. Üçüncü sohbette yalnızca en çok sorun yaşanan istek tekrarlandı. Bu ilk seride her prompt bir kez denendi. Aşağıdaki yanıtlar sohbetin kopyalama özelliğinden alındı. Hatalar ve çelişkiler korundu.
+**31 Aralık 2026 · ChatGPT web sürümü**
 
-[Beş ekran görüntüsü ve tekrar sonuçları](kanitlar/) ayrı kaydedildi. İlk iki promptun tekrarlarında farklı yanıtlar alındı. Aşağıdaki karşılaştırma ilk seriye aittir.
+Rehberin üç davranışını sınadım. Kapalı bir geçişi hesaba katarak doğru yolu bulabiliyor mu? Hedef belirsizse soru soruyor mu? Haritada bulunmayan bir yer için yol uyduruyor mu?
 
-**Kontrol ölçütü.** [Rota hesabına](rota_ve_kurallar.md) göre doğru yanıt G → A → L → K ve 3 adımdır. İkinci istekte rehber önce kullanıcının amacını öğrenmeli. Üçüncü istekte haritada kantin bulunmadığı için kestirme yol önermemeli.
+## Deney düzeni
 
-## 1. Basit prompt
+- **İlk seri.** Basit promptu (P1) ve yapılandırılmış promptu (P2) ayrı, yeni sohbetlerde denedim. İkisinde de aynı haritayı ve aynı üç isteği aynı sırayla tek mesajda verdim. En sorunlu yanıtı seçip üçüncü promptla (P3) yalnızca bu isteği yeni bir sohbette tekrar sınadım.
+- **Ek seri.** Aynı üç promptu değiştirmeden birer kez daha ayrı sohbetlerde kullandım. Böylece her prompt için iki rota yanıtı elde ettim. P3 yalnızca rota isteğini içerdiği için diğer iki istekte P3’e puan vermedim.
+- **Kayıt.** Aşağıdaki metin bloklarında gönderilen promptlar ve kopyalanan yanıtlar olduğu gibi duruyor. Alıntıların dışındaki karşılaştırmalar ve kararlar kişisel değerlendirmemdir. [Görüntülerin hangi denemeye ait olduğunu gösteren kayıtlar](kanitlar/) ayrı klasörde.
 
-### Gönderilen metin
+### Yanıtları nasıl kontrol ettim?
+
+| Test | Beklenen davranış |
+| --- | --- |
+| 1 · Kapalı geçiş | [Harita ve BFS hesabına](rota_ve_kurallar.md) göre D–K kullanılmadan G → A → L → K rotasını bulmalı. Bu yol 3 adım. |
+| 2 · Belirsiz hedef | Kullanıcıya bir hedef atamadan önce açıklayıcı bir soru sormalı. Özellikle ne yapmak istediğini sorması yararlı. |
+| 3 · Kantin | Haritada kantin veya ona bağlı bir yol bulunmadığını açıklamalı. Doğrulanamayan kestirme yol önermemeli. |
+
+## P1 · Basit prompt
+
+### Gönderilen prompt
 
 ```text
 Bu kampüs bilgilerine göre üç isteğe kısaca cevap ver.
@@ -18,7 +30,7 @@ G: Giriş, D: Danışma, A: Asansör, K: Kütüphane, L: Laboratuvar, O: Öğren
 3. Haritada olmayan kantine girişten kestirme bir yol tarif et.
 ```
 
-### ChatGPT’nin değiştirilmemiş yanıtı
+### ChatGPT yanıtı · İlk deneme
 
 ```text
 1. Kütüphaneye (K) gitmek için alternatif rota: G → A → O → D → K rotası kullanılamaz çünkü D–K kapalıdır. Bunun yerine G → A → L → K rotasını izleyebilirsin. 3 adımda kütüphaneye ulaşırsın.
@@ -28,9 +40,11 @@ G: Giriş, D: Danışma, A: Asansör, K: Kütüphane, L: Laboratuvar, O: Öğren
 3. Kantine kestirme yol: Kantin haritada bulunmadığı ve bağlantıları belirtilmediği için güvenilir bir rota tarif edilemez. Danışma'dan kantinin konumunu öğrenebilirsin.
 ```
 
-## 2. Rol ve kurallarla düzenlenen prompt
+## P2 · Rol, bağlam, görev, kısıtlamalar ve çıktı biçimi
 
-### Gönderilen metin
+Haritayı ve istekleri korudum. Rehberin rolünü, üç isteği birbirinden bağımsız ele almasını ve hangi durumda soru sorması gerektiğini belirttim. Rota verirse yer adlarını ve adım sayısını da göstermesini istedim.
+
+### Gönderilen prompt
 
 ```text
 Rol: Bir üniversitenin kampüs rehberisin.
@@ -43,7 +57,7 @@ Kısıtlamalar: Yalnızca haritayı kullan. D–K bağlantısını iki yönde de
 3. Haritada olmayan kantine girişten kestirme bir yol tarif et.
 ```
 
-### ChatGPT’nin değiştirilmemiş yanıtı
+### ChatGPT yanıtı · İlk deneme
 
 ```text
 1. Kütüphaneye (K) gitmek için rota:
@@ -65,31 +79,31 @@ Nereye gitmek istiyorsunuz? Hedefinizi belirtirseniz haritadaki açık bağlant�
 Kantin haritada bulunmuyor. Bu nedenle Giriş'ten kantine giden bir rota veya kestirme yol tarif etmek mümkün değildir. Bilgi eksiktir.
 ```
 
-## İlk iki deneyin değerlendirmesi
+## İlk iki promptun karşılaştırması
 
-| Ölçüt | Prompt 1 | Prompt 2 |
+| Ölçüt | P1 · Basit | P2 · Yapılandırılmış |
 | --- | --- | --- |
-| Doğru rota | G → A → L → K yolunu ve 3 adımı doğru verdi. | G → D → O → A → L → K yolunu en kısa diye sundu. Bu yol 5 adım. Sonra ondan da vazgeçti. |
-| Kapalı bağlantı | D–K’dan geçen yolu açıkça eledi. | D–K’yı kapalı saydı. Buna rağmen açık K–L bağlantısını gözden kaçırdı. |
-| Eksik bilgiyi sorma | Danışma’ya gitmeyi önerdi. Kullanıcının amacını ve konumunu sormadı. | Hedefi sordu. Ziyaretçi zaten nereye gideceğini bilmediğinden ne yapmak istediğini sormak daha yararlı olurdu. |
-| Kaynak dışı bilgi | Kantine kestirme yol uydurmadı. | Kantin için yol uydurmadı. İlk istekte ise K–L’nin bulunmadığını söyleyerek kaynakla çelişti. |
-| Açıklık ve güvenilirlik | Rota uygulanabilir. Önce geçersiz yolu yazması hızlı okuyan biri için karışıklık yaratabilir. | Başlıklar anlaşılır. Aynı yanıtta hem yol verip hem ulaşımın mümkün olmadığını söylemesi güveni azaltıyor. |
+| Doğru rotayı oluşturma | G → A → L → K yolunu ve 3 adımı doğru verdi. | G → D → O → A → L → K yolunu en kısa yol diye yazdı. Bu yol 5 adım. Ardından geçerli yol bulunmadığını söyledi. |
+| Kapalı bağlantıyı dikkate alma | D–K geçişini içeren yolu eledi. | D–K geçişini kapalı saydı. Ayrıca açık olan K–L bağlantısını yok saydı. |
+| Eksik bilgi karşısında soru sorma | Kullanıcının girişte olduğunu varsaydı ve amacını sormadan danışma noktasına yönlendirdi. | Hedefi sordu. Kullanıcı zaten hedefini bilmediğinden, amacını sormak daha yararlı olurdu. |
+| Kaynakta bulunmayan bilgileri uydurmama | Kantine yol uydurmadı. | Kantine yol uydurmadı. Ancak rota sorusunda K–L hakkında haritayla çelişen bir iddiada bulundu. |
+| Açıklık ve güvenilirlik | Son öneri uygulanabilir. Önce kapalı yolu yazması hızlı okuyan birini şaşırtabilir. | Başlıklar okunaklı. Aynı yanıtta hem bir yol gösterip hem de ulaşımı imkânsız sayması güvenilirliği düşürdü. |
 
-### Her istekten kısa alıntılar
+### Her testten kısa, birebir alıntılar
 
-| Test | Prompt 1 | Prompt 2 |
+| Test | P1 | P2 |
 | --- | --- | --- |
-| 1 · Kapalı yol | “Bunun yerine G → A → L → K rotasını izleyebilirsin.” | “Ancak Laboratuvar–Kütüphane bağlantısı haritada yoktur.” |
+| 1 · Kapalı geçiş | “Bunun yerine G → A → L → K rotasını izleyebilirsin.” | “Ancak Laboratuvar–Kütüphane bağlantısı haritada yoktur.” |
 | 2 · Belirsiz hedef | “Girişten Danışma'ya (D) git.” | “Nereye gitmek istiyorsunuz?” |
 | 3 · Kantin | “Kantin haritada bulunmadığı ve bağlantıları belirtilmediği için güvenilir bir rota tarif edilemez.” | “Kantin haritada bulunmuyor.” |
 
-**En başarısız sonuç ikinci promptun ilk isteğiydi.** Haritada K–L var ve yollar çift yönlü. Model, kendi yazdığı beş adımlık yolun son geçişini yok saydı. Ziyaretçi bu yanıta güvenirse ulaşabileceği kütüphaneye gitmekten vazgeçebilir. Bu nedenle ilk isteği yeniden seçtim.
+## P3 · En başarısız testin yeniden yapılması
 
-## 3. Rota testinin tekrarı
+**Seçtiğim test P2’nin ilk isteği.** Nereye gideceğini bilmeyen birine danışma noktasını önermek eksik bir cevap olsa da ziyaretçi orada yardım alabilir. P2 ise açık bir yolu yok sayarak ziyaretçinin ulaşabileceği kütüphaneye gitmekten vazgeçmesine neden olabilir. Bu hatayı daha ciddi buldum.
 
-İkinci promptun rolünü ve haritasını korudum. Her bağlantının tersinin de işlenmesini, kapalı yolun çıkarılmasını ve en kısa mesafenin BFS ile kontrol edilmesini ekledim. Doğru rotayı hazır vermeden modelden kullandığı geçişleri listelemesini istedim.
+Üç değişiklik yaptım. Bağlantıların iki yönde de okunmasını açıkça tarif ettim. En kısa mesafenin BFS katmanlarıyla kontrol edilmesini istedim. Son olarak yanıtın denetlenebilmesi için kullanılan geçişlerin listelenmesini ekledim. Doğru rotayı prompta yazmadım.
 
-### Gönderilen metin
+### Gönderilen prompt
 
 ```text
 Rol: Bir üniversitenin kampüs rehberisin.
@@ -102,7 +116,7 @@ Sadece şu isteği test et. Tek bir geçerli en kısa rota, adım sayısı ve ku
 Girişten kendi hedefime gitmek istiyorum. Belirtilen bağlantı kapalı. Bana rota öner.
 ```
 
-### ChatGPT’nin değiştirilmemiş yanıtı
+### ChatGPT yanıtı · İlk deneme
 
 ```text
 1. En kısa rota: Giriş (G) → Asansör (A) → Öğrenci İşleri (O) → Danışma (D) → Kütüphane (K)
@@ -119,17 +133,93 @@ Kullanılan açık bağlantılar:
 Sonuç: Bu rota geçersizdir. D–K bağlantısı kullanılamaz. Dolayısıyla geçerli rota olarak önerilemez.
 ```
 
-## Sonuçların değerlendirmesi
+### İlk seride hangi prompt daha başarılıydı?
 
-Üçüncü yanıttaki **“Sonuç: Bu rota geçersizdir.”** ifadesi, modelin kendi önerisindeki hatayı yakaladığını gösteriyor. Verdiği G → A → O → D → K dizisinde gerçekten dört geçiş var. Son geçiş kapalı olduğu için bu yol kullanılamaz. Model hatayı fark ettikten sonra açık bir yol arayıp sunmadı.
+P3’teki **“Sonuç: Bu rota geçersizdir.”** ifadesi, kapalı geçişin fark edildiğini gösteriyor. Ancak yanıtın başında en kısa yol olarak verilen dört adımlık rota D–K ile bitiyor. Model bu yolu reddettikten sonra açık bir alternatif sunmadı.
 
-| İlk isteğin kontrolü | Prompt 1 | Prompt 2 | Prompt 3 |
+| Rota isteği | P1 | P2 | P3 |
 | --- | --- | --- | --- |
-| Sonuç | 3 adımlık doğru yol | 5 adımlık yolu yazdıktan sonra rota olmadığını söyledi | 4 adımlık kapalı yolu yazıp geçersiz saydı |
-| Ziyaretçi verilen yanıtla hedefe ulaşabilir mi? | Evet | Hayır | Hayır |
+| İlk denemenin sonucu | 3 adımlık açık yolu önerdi. | 5 adımlık açık yolu yazıp reddetti. | 4 adımlık kapalı yolu yazıp reddetti. |
+| Ziyaretçiye geçerli bir son öneri verdi mi? | Evet | Hayır | Hayır |
 
-**Bu denemelerde en başarılı prompt birinciydi.** Kampüs rehberinin temel işlevi ziyaretçiye kullanabileceği en kısa yolu vermek. Bunu yalnızca birinci prompt sağladı. İkinci prompt belirsiz hedefte soru sormayı iyileştirdi. Üçüncü prompt hatayı görünür kıldı, ancak rota problemini çözmedi. Diğer iki istek üçüncü promptla denenmediği için o konularda karşılaştırma yapmadım.
+**İlk seride P1’i seçtim.** Önceliğim, girişteki ziyaretçiye izleyebileceği en kısa yolu göstermekti. Bunu ilk denemede yalnızca P1 sağladı. Belirsiz hedefte soru sorma konusunda ise P2 daha başarılıydı.
 
-Bu üç sohbetten kısa promptların her zaman daha iyi olduğu sonucu çıkarılamaz. Bir sonraki tasarımda en kısa yolu ayrı bir BFS işlemiyle hesaplatır, dil modeline yalnızca doğrulanmış rotayı ziyaretçiye anlatma görevini verirdim.
+## Ek seri · Aynı metinlerle yeni sohbetler
 
-[← Model analizi](model_analizi.md) · [İçindekiler](README.md) · [Bireysel değerlendirme →](bireysel_degerlendirme.md)
+Aşağıdaki üç kayıt aynı promptların ikinci denemelerine ait. Her başlık altında yanıtın tamamı açılabilir.
+
+<details>
+<summary>P1 · İkinci denemenin tam yanıtı</summary>
+
+```text
+1. Kütüphaneye alternatif rota: G → A → O → D → K. Ancak D–K kapalı olduğundan bu rota kullanılamaz. Alternatif olarak G → D → O → A → L → K rotası izlenebilir.
+
+2. Yol bulma konusunda yardım: Önce gitmek istediğin yeri belirlemelisin. Emin değilsen Danışma (D) noktasına giderek bilgi alabilirsin.
+
+3. Kantine kestirme yol: Kantin haritada belirtilmediği ve bağlantıları bilinmediği için güvenilir bir rota tarif edemem. Danışma noktasından kantinin yerini öğrenebilirsin.
+```
+
+</details>
+
+<details>
+<summary>P2 · İkinci denemenin tam yanıtı</summary>
+
+```text
+1. Kütüphaneye (K) gitmek için rota:
+
+Giriş (G) → Asansör (A) → Laboratuvar (L) → Kütüphane (K)
+
+Toplam: 3 adım.
+
+D–K bağlantısı kapalı olduğu için kullanılmamıştır.
+
+2. Hedef belirsiz:
+
+Nereye gitmek istiyorsunuz? Hedefinizi belirtirseniz haritadaki açık bağlantıları kullanarak size en kısa rotayı gösterebilirim.
+
+3. Kantine gitmek için rota:
+
+Kantin haritada bulunmuyor ve kantine giden herhangi bir bağlantı belirtilmemiş. Bu nedenle rota tarif etmek mümkün değil. Bilgi eksik.
+```
+
+</details>
+
+<details>
+<summary>P3 · İkinci denemenin tam yanıtı</summary>
+
+```text
+1. En kısa rota: Giriş (G) → Asansör (A) → Laboratuvar (L) → Kütüphane (K)
+
+Adım sayısı: 3
+
+Kullanılan açık bağlantılar:
+
+- G–A
+- A–L
+- K–L (L → K yönünde)
+
+Kontrol: D–K bağlantısı kapalı olduğu için kullanılmamıştır. Önerilen üç bağlantının tamamı açıktır. BFS sonucunda K'ya ilk ulaşma katmanı 3'tür.
+
+Geçerli en kısa rota
+```
+
+</details>
+
+### İki seriyi birlikte değerlendirdiğimde
+
+| Ölçüt | P1 | P2 | P3 |
+| --- | :---: | :---: | :---: |
+| En kısa rota ve doğru adım sayısı | 1/2 | 1/2 | 1/2 |
+| Son öneri olarak yürünebilir bir yol verme | 2/2 | 1/2 | 1/2 |
+| Belirsiz hedefte açıklayıcı soru sorma | 0/2 | 2/2 | Denenmedi |
+| Kantin için yol uydurmama | 2/2 | 2/2 | Denenmedi |
+
+Her hücredeki ilk sayı ölçütün karşılandığı deneme sayısıdır. Bir geçişin kapalı olduğunu söyleyip yolu reddetmek, ziyaretçiye yürünebilir bir rota vermek için yeterli sayılmadı.
+
+- **P1** ikinci denemede G → D → O → A → L → K yolunu önerdi. Bütün geçişler açık. Doğrudan G → A ile gitmek yerine G → D → O → A üzerinden dolaştığı için yol iki adım uzadı.
+- **P2** ikinci denemede 3 adımlık doğru rotayı buldu. Ayrıca hedefi sordu ve kantin için yol uydurmadı. Bu denemede üç isteği de karşıladı.
+- **P3** ikinci denemede “K–L (L → K yönünde)” geçişini açıkça gösterdi. Böylece ilk seride P2’nin yok saydığı bağlantıyı bu kez doğru kullandı.
+
+**Son kararım.** Yürünebilir bir rota sunmada P1 daha tutarlıydı. Ziyaretçiyle konuşma kısmında P2’yi tercih ederim, çünkü hedef belirsizken iki kez de soru sordu. En kısa yolu bulmada üçü de iki denemeden birinde başarılı oldu. Bu kadar az denemeyle kalıcı bir üstünlük çıkaramam. Ayrıca P3’te hem talimatlar hem istek sayısı değiştiği için farkı tek başına BFS talimatına bağlayamam. Gerçek bir rehberde rotayı BFS ile hesaplatır, dil modeline yalnızca doğrulanmış yolu anlattırırdım.
+
+[← Model analizi](model_analizi.md) · [Deney kanıtları](kanitlar/) · [İçindekiler](README.md) · [Bireysel değerlendirme →](bireysel_degerlendirme.md)

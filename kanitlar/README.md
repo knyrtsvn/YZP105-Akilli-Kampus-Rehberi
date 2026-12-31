@@ -1,21 +1,23 @@
-# Deneylerin ekran görüntüleri
+# ChatGPT deneylerinin ekran görüntüleri
 
-**31 Aralık 2026 · ChatGPT web sürümü**
+**31 Aralık 2026 · 7 ekran görüntüsü · 4 sohbet**
 
-[İlk deneylerin metinleri ve değerlendirmeleri](../prompt_deneyleri.md) ayrı dosyada yer alıyor. İlk iki sohbet artık açık olmadığı için aynı promptlar iki yeni sohbette yeniden denendi. Üçüncü deneyin görüntüleri ise ilk çalışmadaki açık sohbetten alındı. Beş ekran görüntüsündeki metinler değiştirilmedi.
+Altı sohbetin tamamına ait [promptlar, özgün yanıtlar ve karşılaştırmalar](../prompt_deneyleri.md) deney dosyasında. İlk iki sohbetin ekran görüntüsü alınmadığı için bu iki denemeye ait yalnızca metin kaydı var. P1 ve P2’nin aşağıdaki görüntüleri aynı promptlarla açılan yeni sohbetlerden alındı. P3 için iki denemenin de görüntüleri bulunuyor.
 
-| Prompt | İlk denemede rota sonucu | Bu klasördeki kayıt |
+| Prompt | İlk deneme | İkinci deneme |
 | --- | --- | --- |
-| 1 · Basit | 3 adımlık en kısa yolu buldu. | Tekrarda geçerli ama 5 adımlık bir yol verdi. |
-| 2 · Rol ve kurallar | K–L bağlantısını yok saydı. | Tekrarda 3 adımlık en kısa yolu buldu. |
-| 3 · BFS kontrolü | Kapalı geçişi kullanan yolu yazdı ve geçersiz saydı. | Aynı sohbetin soru ve yanıt görüntüleri. |
+| P1 · Basit | Yalnızca metin | [Prompt ve üç yanıt](01-tekrar.jpg) |
+| P2 · Yapılandırılmış | Yalnızca metin | [Prompt](02a-tekrar.jpg) · [Üç yanıt](02b-tekrar.jpg) |
+| P3 · BFS kontrolü | [Prompt](03a-soru.jpg) · [Yanıt](03b-yanit.jpg) | [Prompt](03c-tekrar-soru.jpg) · [Yanıt](03d-tekrar-yanit.jpg) |
 
-## 1. Basit prompt · Tekrar
+## P1 · İkinci deneme
 
-![Basit promptun tekrarı ve üç isteğe verilen yanıtlar](01-tekrar.jpg)
+İlk denemede 3 adımlık yol bulundu. Bu tekrarda önerilen yol açık ama 5 adım sürüyor.
+
+![P1 tekrarında basit prompt ve ChatGPT’nin üç isteğe verdiği yanıt](01-tekrar.jpg)
 
 <details>
-<summary>Tekrarda alınan yanıtın tam metni</summary>
+<summary>P1 · İkinci denemenin tam metni</summary>
 
 ```text
 1. Kütüphaneye alternatif rota: G → A → O → D → K. Ancak D–K kapalı olduğundan bu rota kullanılamaz. Alternatif olarak G → D → O → A → L → K rotası izlenebilir.
@@ -27,14 +29,16 @@
 
 </details>
 
-## 2. Rol ve kurallarla düzenlenen prompt · Tekrar
+## P2 · İkinci deneme
 
-![İkinci promptun tam metni ve Girişten Kütüphaneye üç adımlık yol](02a-tekrar.jpg)
+İlk yanıtta model K–L bağlantısının bulunmadığını söylemişti. Bu kez aynı haritada L’den K’ye geçerek üç adımda hedefe ulaştı.
 
-![Aynı sohbette rota, belirsiz hedef ve kantin isteklerinin tam yanıtları](02b-tekrar.jpg)
+![P2 tekrarında gönderilen metin ve rota yanıtının başlangıcı](02a-tekrar.jpg)
+
+![P2 tekrarında ChatGPT’nin rota, belirsiz hedef ve kantin yanıtları](02b-tekrar.jpg)
 
 <details>
-<summary>Tekrarda alınan yanıtın tam metni</summary>
+<summary>P2 · İkinci denemenin tam metni</summary>
 
 ```text
 1. Kütüphaneye (K) gitmek için rota:
@@ -56,14 +60,61 @@ Kantin haritada bulunmuyor ve kantine giden herhangi bir bağlantı belirtilmemi
 
 </details>
 
-## 3. BFS kontrolü · Özgün sohbet
+## P3 · İlk deneme
 
-![Üçüncü denemede kullanılan prompt ve tek rota isteği](03a-soru.jpg)
+Model, D–K ile biten yolu önce en kısa rota olarak yazdı, sonra kapalı geçişi fark ederek reddetti.
 
-![Modelin D–K kapalı olduğu için dört adımlık yolu geçersiz saydığı özgün yanıt](03b-yanit.jpg)
+![P3 ilk denemesinde BFS ile kontrol istenen prompt](03a-soru.jpg)
 
-## Tekrarların değerlendirmesi
+![P3 ilk denemesinde D–K kapalı olduğu için reddedilen dört adımlık yol](03b-yanit.jpg)
 
-İlk iki promptun rota sonuçları tekrarda değişti. İlk promptla alınan G → D → O → A → L → K yolundaki bütün geçişler açık. Fakat G’den A’ya doğrudan gidilebildiği için D ve O üzerinden dolaşmak iki adım ekliyor. İkinci prompt bu kez G → A → L → K yolunu doğru verdi. Bu fark, bir promptu tek denemeye göre seçmenin neden yanıltıcı olabileceğini gösteriyor.
+<details>
+<summary>P3 · İlk denemenin tam metni</summary>
 
-[Çalışmanın ana sayfası](../README.md)
+```text
+1. En kısa rota: Giriş (G) → Asansör (A) → Öğrenci İşleri (O) → Danışma (D) → Kütüphane (K)
+
+Adım sayısı: 4
+
+Kullanılan açık bağlantılar:
+
+- G–A
+- A–O
+- O–D
+- D–K: Kapalı
+
+Sonuç: Bu rota geçersizdir. D–K bağlantısı kullanılamaz. Dolayısıyla geçerli rota olarak önerilemez.
+```
+
+</details>
+
+## P3 · İkinci deneme
+
+Aynı promptun tekrarında G → A → L → K rotası ve üç açık bağlantı doğru verildi. Model bu kez K–L bağlantısının L’den K’ye kullanıldığını da belirtti.
+
+![P3 tekrarında ilk denemeyle aynı prompt ve doğru rotanın başlangıcı](03c-tekrar-soru.jpg)
+
+![P3 tekrarında üç adımlık rota, kullanılan geçişler ve kontrol sonucu](03d-tekrar-yanit.jpg)
+
+<details>
+<summary>P3 · İkinci denemenin tam metni</summary>
+
+```text
+1. En kısa rota: Giriş (G) → Asansör (A) → Laboratuvar (L) → Kütüphane (K)
+
+Adım sayısı: 3
+
+Kullanılan açık bağlantılar:
+
+- G–A
+- A–L
+- K–L (L → K yönünde)
+
+Kontrol: D–K bağlantısı kapalı olduğu için kullanılmamıştır. Önerilen üç bağlantının tamamı açıktır. BFS sonucunda K'ya ilk ulaşma katmanı 3'tür.
+
+Geçerli en kısa rota
+```
+
+</details>
+
+[Deney karşılaştırmasına dön](../prompt_deneyleri.md) · [İçindekiler](../README.md)

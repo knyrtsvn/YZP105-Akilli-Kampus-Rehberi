@@ -1,56 +1,74 @@
 # 4 · Bireysel değerlendirme
 
-## 1. Tabela tanımada hangi öğrenme türünü kullanırdım?
+## 1. Tabelaları tanımak için hangi öğrenme türünü kullanırdım?
 
-**Denetimli öğrenme** kullanırdım. Her tabela fotoğrafına doğru sınıfı eklerdim. Örneğin üzerinde “Laboratuvar” yazan fotoğrafın etiketi L olurdu. Model böylece görüntüyle doğru sınıf arasındaki ilişkiyi öğrenebilir. Başarıyı ölçerken aynı tabelanın art arda çekilmiş benzer fotoğraflarını eğitim ve test gruplarına dağıtmazdım. Aksi hâlde modelin yeni bir tabelayı tanıyıp tanıyamadığını anlamak zorlaşır.
+**Denetimli öğrenme** kullanırdım. Kütüphane, Laboratuvar ve Öğrenci İşleri tabelalarının fotoğraflarını sırasıyla K, L ve O olarak etiketlerdim. Model, fotoğraf ile doğru sınıf arasındaki ilişkiyi bu örneklerden öğrenirdi.
+
+Aynı tabelanın peş peşe çekilmiş neredeyse aynı fotoğraflarını eğitim ve test kümelerine dağıtmazdım. Bu, modelin yeni bir tabelada nasıl davranacağını ölçmeyi zorlaştırır. Ödevdeki altı kayıt yalnızca tahminleri değerlendirmeye yarıyor. Bir görüntü modeli eğitmek için ayrıca etiketlenmiş fotoğraflara ihtiyaç var.
 
 ## 2. CNN ve aktarımlı öğrenme nasıl kullanılabilir?
 
-Evrişimli sinir ağı (CNN) görüntüdeki çizgi, harf biçimi ve simge gibi ayrıntılardan yararlanabilir. Tabelanın görüntüsünü kırpıp önceden eğitilmiş MobileNetV2 gibi bir ağa verirdim. İlk aşamada temel katmanları sabit tutup çıkış katmanını K, L ve O için eğitirdim. Bu yaklaşım, daha önce öğrenilen görsel özellikleri yeni görevde kullanmaya yarar.
+Bir evrişimli sinir ağı (CNN) fotoğraftaki kenarları, harf biçimlerini ve simgeleri ayırt etmeyi öğrenebilir. Tabelayı görüntüden kırptıktan sonra önceden eğitilmiş bir CNN olan MobileNetV2’yi kullanırdım.
 
-Ardından farklı ışık ve açılarda çekilmiş doğrulama görüntülerinde özellikle K ve L’nin karışıp karışmadığına bakardım. Gerekirse son katmanların bir kısmını düşük öğrenme hızıyla yeniden eğitirdim. Bu, ödevdeki altı sonucu değerlendirdikten sonra önerdiğim bir tasarımdır.
+1. Önceden öğrenilmiş görsel özellikleri korumak için ilk aşamada modelin temel katmanlarını sabit tutardım.
+2. K, L ve O sınıfları için üç çıkışlı yeni bir sınıflandırma katmanı eğitirdim. Önceden öğrenilen özellikleri bu yeni görevde kullanmak **aktarımlı öğrenme** olurdu.
+3. Doğrulama görüntülerinde özellikle laboratuvar ve kütüphane tabelalarının karışıp karışmadığını incelerdim. Gerekirse son katmanların bir kısmını düşük öğrenme hızıyla yeniden eğitirdim. Son başarıyı eğitimde veya ayar yaparken kullanmadığım test görüntülerinde ölçerdim.
 
-## 3. ELIZA ile günümüzün büyük dil modelleri arasındaki temel fark nedir?
+## 3. ELIZA ile günümüzdeki büyük dil modelleri arasındaki fark nedir?
 
-Joseph Weizenbaum’un 1966’da tanıttığı ELIZA, girdide anahtar sözcükler arıyor ve önceden yazılmış kurallarla cümleyi dönüştürüyordu. Günümüzün üretken büyük dil modelleri ise eğitim verilerinden öğrendikleri örüntüler ve verilen bağlam üzerinden sıradaki metin parçasının olasılığını hesaplayarak yanıt üretiyor.
+Joseph Weizenbaum’un 1966’da tanıttığı ELIZA, cümledeki anahtar sözcüklere göre önceden tanımlanmış kuralları seçiyor ve cümlenin parçalarını yeniden düzenliyordu. Günümüzün üretken büyük dil modelleri, eğitimde öğrendikleri dil örüntülerini ve konuşmanın bağlamını kullanarak bir sonraki metin parçasının olasılıklarını hesaplıyor.
 
-Örneğin “Ödünç aldığım kitabı geri vereceğim” cümlesinde “kütüphane” sözcüğü geçmiyor. Bir dil modeli bu cümleden olası hedefi çıkarıp kullanıcıya doğrulatabilir. İkinci promptta gördüğüm K–L hatası, akıcı bir yanıtın haritadaki bağlantıların doğru yorumlandığını garanti etmediğini gösterdi.
+Örneğin bir ziyaretçi “Ödünç aldığım kitabı geri vereceğim” derse kütüphane sözcüğünü kullanmış olmaz. Bir dil modeli buradan olası hedefi çıkarıp “Kütüphaneye mi gitmek istiyorsunuz?” diye sorabilir. ELIZA’da böyle bir yanıtın üretilebilmesi, ilgili kalıbın ve dönüşümün yazılmış olmasına bağlıdır.
 
-## 4. Hangi kararları kurallara bağlardım?
+## 4. Kampüs rehberinde ne zaman kural tabanlı sistemleri tercih ederim?
 
-D–K kapalıysa bu geçişi iki yönde de engellerdim. Hedef bilinmiyorsa önce ziyaretçinin ne yapmak istediğini sorardım. Tabela skoru %80’in altındaysa sonucu insan kontrolüne gönderirdim. Bu durumlarda hangi koşulun hangi işlemi başlatacağı açık olduğu için sonucu doğrudan test edebilirim.
+Koşulu kesin olarak belirleyebildiğim kararları kurallara bağlarım. D–K kapalıysa yönü ne olursa olsun bu geçişi kaldırırım. Hedef yoksa soru sordururum. Tabelanın güven skoru %80’in altındaysa tahmini incelemeye gönderirim.
+
+Eşik kuralını test etmek için iki varsayımsal değer seçerdim. %79 güvenli bir tahmin incelemeye giderken tam %80 güvenli bir tahmin otomatik kabul edilmeli. Böylece eşik değerinin hangi gruba girdiğini de kontrol edebilirim.
 
 ## 5. Yanlış yönlendirmeyi nasıl azaltırdım?
 
-Haritadaki açık yolları güncel tutar, hedefi doğruladıktan sonra rotayı BFS ile hesaplardım. Yanıtı göstermeden önce başlangıcın ve hedefin doğru olduğunu, her geçişin açık olduğunu ve adım sayısının en kısa mesafeye eşit olduğunu kontrol ederdim. Dil modeli bu rotayı sade bir dille anlatabilir.
+**Önce hedefi doğrular, sonra yolu hesaplar, son olarak tarifi kontrol ederdim.** Başlangıç veya hedef belirsizse ziyaretçiye sorarım. Haritada bulunmayan kantin için yol tarif etmem. Hedef biliniyorsa güncel kapanışları iki yönde de uygulayıp BFS ile en kısa rotayı çıkarırım.
 
-Örneğin üçüncü deneydeki G → A → O → D → K yolu son geçişte reddedilirdi. Ardından sistem geçerli G → A → L → K yolunu sunardı. Haritada bulunmayan kantin sorulduğunda ise “Bu haritada kantinin konumu yok. İsterseniz girişten Danışma’ya nasıl ulaşacağınızı tarif edebilirim” demek daha güvenilir olurdu.
+Dil modeli tarifi yazdıktan sonra yer adlarının sırasını ve geçiş sayısını hesaplanan rotayla karşılaştırırım. Böylece hem kapalı bağlantıları hem de gereksiz geçişleri yakalayabilirim.
 
-## 6. Kullanıcıların kişisel verilerini nasıl korurdum?
-
-Yol tarifi için başlangıç ve hedef yeterli olduğundan ad, öğrenci numarası veya telefon istemezdim. Kamera yalnızca tabelayı işleyecek şekilde ayarlanırdı. Kadraja giren yüzleri maskeleyip mümkünse görüntüyü cihaz üzerinde işler, ham görüntüyü işlem sonunda silerdim.
-
-Konum geçmişini kişiye bağlı tutmazdım. Hata takibi için gerekli kayıtların amacını ve saklama süresini kullanıcıya açıklar, erişimi yetkili kişilerle sınırlar, kayıtları şifreler ve süre dolunca silerdim.
-
-## 7. Deneylerdeki en önemli hata neydi?
-
-Bence en önemli hata, ikinci promptta modelin **var olan K–L bağlantısını yok saymasıydı**. Model önce bu bağlantıyı kullanan bir yol yazdı, ardından kütüphaneye gidilemeyeceğini söyledi. Haritada K–L yazması L’den K’ye geçişe de izin veriyor. Üçüncü promptta çift yönlü geçişleri özellikle belirtmek bile doğru yanıtı sağlamadı. Bu yüzden rota hesabını ayrıca doğrulamak gerektiğini düşünüyorum.
-
-## 8. Ne zaman insan kontrolü gerekir?
-
-| Durum | Uygulayacağım işlem |
+| Önerilen yol | Kontrol sonucu |
 | --- | --- |
-| Skor %80’in altında | Örnek 4 ve 6’yı görevliye gönderirim. |
-| Skor yüksek ama konumla çelişiyor | Örnek 2’deki gibi yanlış bir varış bildirimi vermeden önce tabelayı yeniden okuturum. Çelişki sürerse görevliye sorarım. |
-| Yolun açık olup olmadığı belirsiz | Geçişi doğrulatmadan ziyaretçiyi o yola sokmam. |
-| Hedef haritada yok veya açıklayıcı soruyla netleşmiyor | Danışma’dan destek almayı öneririm. |
-| Doğrulanmış bir rota üretilemiyor | Kesin yön tarifi vermeyi durdurur ve güncel yol bilgisini görevliye doğrulatırım. |
+| G → A → O → D → K | D–K kapalı. Son geçiş yapılamaz. |
+| G → D → O → A → L → K | Yol açık ama 5 adım. BFS ile bulunan 3 adımlık yol daha kısa. |
+| G → A → L → K | Üç geçiş de açık ve hedefe en kısa mesafede ulaşılıyor. Bu tarif gösterilebilir. |
+
+Yolda yeni bir kapanış bildirilirse ziyaretçinin o anki konumundan yeniden hesaplama yaparım.
+
+## 6. Ziyaretçilerin kişisel verilerini nasıl korurdum?
+
+Yol tarifi için başlangıç ve hedef yeterli. Ad, öğrenci numarası veya telefon istemezdim. Kamerayı yalnızca tabela alanını alacak şekilde kullanır, kadraja giren kişilerin yüzlerini maskeler, mümkünse görüntüyü cihaz üzerinde işleyip ham kaydı silerdim.
+
+Ziyaretçinin izlediği yolu kimliğiyle ilişkilendirmezdim. Hata takibi için mümkünse yalnızca anonim sayımlar tutardım. Kayıt gerekirse amacını ve saklama süresini açıklardım. Erişimi yetkili kişilerle sınırlar, verileri aktarım sırasında ve depolarken şifreler, süre dolunca silerdim.
+
+## 7. Deneylerde karşılaştığım en önemli hata neydi?
+
+Bence en önemli hata, **ikinci promptun ilk denemesinde modelin K–L bağlantısını yok saymasıydı**. Model bir önceki satırda laboratuvardan kütüphaneye geçen bir yol yazmıştı. Haritada K–L var ve çift yönlü. Dolayısıyla ziyaretçi L’den K’ye gidebilir.
+
+Aynı prompt tekrarlandığında model bu kez doğru yolu verdi. [İki seride de](prompt_deneyleri.md) aynı harita kullanıldığı hâlde sonuç değişti. Bu yüzden tek bir doğru yanıtı yeterli bulmuyorum. Rota hesabını dil modelinden ayrı tutmayı tercih ederim.
+
+## 8. Hangi durumlarda insan kontrolü gerekir?
+
+| Durum | Nasıl hareket ederdim? |
+| --- | --- |
+| Güven skoru %80’in altında | Verilen eşik kuralına göre 4 ve 6. örnekleri görevliye gönderirim. |
+| Skor yüksek fakat tabela, doğrulanmış konumla çelişiyor | 2. örnekteki gibi bir hata yaşanırsa varış bildirimini durdururum. Yeniden okumada çelişki sürerse görevliye sorarım. |
+| Geçişin açık olup olmadığı bilinmiyor | Güncel durumu kampüs görevlisi doğrulayana kadar bu yolu önermem. |
+| Hedef haritada yok veya soruyla netleşmiyor | Kullanıcı isterse danışma noktasına ulaşmasına yardımcı olurum. |
+| Geçerli bir yol bulunamıyor | Doğrulanamayan bir tarif vermem. Görevliden güncel yol bilgisi isterim. |
+
+Ödevdeki %80 eşiği tek başına uygulandığında 2. örnek otomatik kabul ediliyor. Konumla çelişen yüksek güvenli tahminleri ayrıca incelemek, [model analizinden](model_analizi.md) sonra önerdiğim ek bir önlem.
 
 ## Yararlanılan kaynaklar
 
-- [Joseph Weizenbaum, ELIZA, 1966](https://doi.org/10.1145/365153.365168)
-- [Google, Büyük dil modellerine giriş](https://developers.google.com/machine-learning/crash-course/llm/index)
-- [TensorFlow, Aktarımlı öğrenme ve ince ayar](https://www.tensorflow.org/tutorials/images/transfer_learning)
-- [Kişisel Verileri Koruma Kurumu, Veri güvenliğine ilişkin yükümlülükler](https://www.kvkk.gov.tr/Icerik/2040/Veri-Guvenligine-Iliskin-Yukumlulukler)
+- [TensorFlow · Aktarımlı öğrenme ve ince ayar](https://www.tensorflow.org/tutorials/images/transfer_learning)
+- [Joseph Weizenbaum · ELIZA, 1966, özgün makale](https://web.stanford.edu/class/cs124/p36-weizenabaum.pdf)
+- [Google · Büyük dil modellerine giriş](https://developers.google.com/machine-learning/crash-course/llm/index)
+- [Kişisel Verileri Koruma Kurumu · Veri güvenliğine ilişkin yükümlülükler](https://www.kvkk.gov.tr/Icerik/2040/Veri-Guvenligine-Iliskin-Yukumlulukler)
 
-[← Prompt deneyleri](prompt_deneyleri.md) · [İçindekiler](README.md)
+[← Prompt deneyleri](prompt_deneyleri.md) · [İçindekiler](README.md) · [Deney kanıtları](kanitlar/)
